@@ -1,0 +1,203 @@
+/* =========================================
+   FAKE IMAGE DETECTION — Global Design System
+   Bubbly, playful, holographic-sticker-book aesthetic
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Press+Start+2P&display=swap');
+
+:root {
+  /* Colors */
+  --nj-sky-top: #a8c8f0;
+  --nj-sky-bottom: #d4e8f8;
+  --nj-btn-green: #b8d96e;
+  --nj-btn-green-dark: #8fb840;
+  --nj-btn-shadow: #6a9a20;
+  --nj-btn-text: #2d5a00;
+  --nj-pink: #f4b8d0;
+  --nj-lavender: #e8d8f0;
+  --nj-card-bg: #ffffff;
+  --nj-card-border: #c0d4e8;
+  --nj-text: #1a1a2e;
+  --nj-muted: #5a6a7a;
+
+  /* Result colors */
+  --nj-real-bg: #e6f9e6;
+  --nj-real-border: #7ecb7e;
+  --nj-real-text: #1a6e1a;
+  --nj-real-accent: #4caf50;
+  --nj-fake-bg: #fde8e8;
+  --nj-fake-border: #e57373;
+  --nj-fake-text: #8b1a1a;
+  --nj-fake-accent: #ef5350;
+
+  /* Typography */
+  --nj-font-display: 'Black Han Sans', serif;
+  --nj-font-ui: 'Nanum Gothic', sans-serif;
+  --nj-font-body: 'Noto Sans KR', sans-serif;
+  --nj-font-pixel: 'Press Start 2P', monospace;
+
+  /* Spacing */
+  --nj-radius: 18px;
+  --nj-radius-lg: 28px;
+  --nj-shadow-soft: 0 4px 20px rgba(100, 140, 200, 0.18);
+  --nj-shadow-card: 0 6px 24px rgba(100, 140, 200, 0.15), 0 2px 8px rgba(100, 140, 200, 0.1);
+
+  /* Spring easing */
+  --nj-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---- Reset & Base ---- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--nj-font-body);
+  color: var(--nj-text);
+  background: linear-gradient(180deg, var(--nj-sky-top) 0%, var(--nj-sky-bottom) 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Keyframe Animations ---- */
+
+/* Logo float: gentle up-and-down breathing */
+@keyframes nj-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Card icon breathe: subtle scale pulse */
+@keyframes nj-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* Decorative ring spin */
+@keyframes nj-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Stagger-in: fade + slide up */
+@keyframes nj-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Confidence gauge fill animation */
+@keyframes nj-gauge-fill {
+  from {
+    stroke-dashoffset: 282.74;
+  }
+}
+
+/* Shimmer for loading state */
+@keyframes nj-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Result pop-in */
+@keyframes nj-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+  }
+  60% {
+    transform: scale(1.05) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Bounce for icons */
+@keyframes nj-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---- Utility Classes ---- */
+.nj-font-display {
+  font-family: var(--nj-font-display);
+}
+
+.nj-font-ui {
+  font-family: var(--nj-font-ui);
+}
+
+.nj-font-pixel {
+  font-family: var(--nj-font-pixel);
+}
+
+/* ---- Scrollbar Styling ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nj-sky-bottom);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nj-card-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nj-muted);
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: var(--nj-pink);
+  color: var(--nj-text);
+}
